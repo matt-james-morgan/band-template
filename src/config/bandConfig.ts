@@ -34,8 +34,13 @@ export const bandConfig = {
     tidal: "https://tidal.com/artist/",
   },
 
-  // Shows: paste your published Google Sheet CSV URL here
-  // File → Share → Publish to web → CSV
+  // Shows: pick ONE source (see SETUP.md). If both are filled in, the calendar is used.
+  // Option A, Google Calendar (recommended): the band adds gigs to a public Google Calendar.
+  showsCalendar: {
+    calendarId: "", // e.g. "abc123…@group.calendar.google.com"
+    apiKey: "", // Google Cloud API key with the Calendar API enabled, restricted to the site's domain
+  },
+  // Option B, Google Sheet: File → Share → Publish to web → CSV, then paste the link here.
   showsSheetUrl: "",
 
   // Navigation links shown in the header
