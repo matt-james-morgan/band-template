@@ -41,6 +41,9 @@ interface CalendarEvent {
 const firstUrl = (text?: string) =>
   text?.match(/https?:\/\/[^\s"'<>]+/)?.[0].replace(/&amp;/g, "&");
 
+// Calendar locations are often full addresses; show just the place name ("The Rex Hotel…").
+const placeName = (location?: string) => location?.split(",")[0].trim() || undefined;
+
 const calendarEventToShow = (event: CalendarEvent, timeZone: string): Show => {
   const allDay = !event.start.dateTime;
   // All-day dates ("2026-12-05") are read at noon UTC so they never shift a day.
@@ -50,7 +53,7 @@ const calendarEventToShow = (event: CalendarEvent, timeZone: string): Show => {
   return {
     id: event.id,
     title: event.summary || "TBA",
-    location: event.location,
+    location: placeName(event.location),
     month: start.toLocaleString("en-US", { month: "short", timeZone: tz }).toUpperCase(),
     day: start.toLocaleString("en-US", { day: "numeric", timeZone: tz }),
     time: allDay
