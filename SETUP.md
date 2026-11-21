@@ -70,3 +70,5 @@ All settings are in [`src/config/bandConfig.ts`](src/config/bandConfig.ts).
 **Photos**: replace the images in `public/lovable-uploads/` (`hero.jpg` is the top banner). **Videos**: `src/components/Video.tsx`.
 
 Run locally with `pnpm install && pnpm dev` (http://localhost:8080). Deploy as a static site on Vercel, Netlify or Cloudflare Pages: build command `pnpm build`, output `dist`.
+
+**Before launch, and after every change:** run `pnpm check:mobile` and look at the 360px screenshots. It must pass. See the "Phone-width check" section in the README.
