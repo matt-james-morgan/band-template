@@ -32,3 +32,14 @@ pnpm check:mobile
 ```
 
 It starts the dev server, loads the home page at 320, 360, 390, 768 and 1280px in Chrome, and **fails if anything makes the page wider than the screen**, which is what makes a site look off-centre on phones. It names the element that sticks out, warns about tap targets under 44px, and saves full-page screenshots to `mobile-check/` (git-ignored). Look at the 360px ones. Check a deployed site with `BASE_URL=https://… pnpm check:mobile`. Script: [`scripts/check-mobile.mjs`](scripts/check-mobile.mjs).
+
+## Page changes
+
+Pages fade into each other with no reload, the header stays still, new pages open at the top and Back returns to the same spot. It uses React Router and the browser's own view transitions, with no animation library. Timings are in `src/page-transitions.css`.
+
+When adding a page:
+- Add the route in `src/App.tsx`, and put `viewTransition` on every internal `<Link>` (or `navigate(path, { viewTransition: true })`).
+- Keep `createBrowserRouter`. `<BrowserRouter>` ignores `viewTransition` without any warning.
+- Don't set `scroll-behavior: smooth` on `html`. It makes new pages glide to the top.
+
+Once there are two or more pages, start the dev server and run `pnpm check:pages / /your-page` (list every page). It clicks through them and fails on a reload, a glide or a missing fade.

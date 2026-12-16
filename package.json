@@ -9,7 +9,8 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check:mobile": "node scripts/check-mobile.mjs"
+    "check:mobile": "node scripts/check-mobile.mjs",
+    "check:pages": "node scripts/check-page-changes.mjs http://localhost:8080"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

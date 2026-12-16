@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 interface FadeInProps {
@@ -12,6 +12,10 @@ interface FadeInProps {
   once?: boolean;
 }
 
+const pageIsChanging = () =>
+  CSS.supports('selector(:active-view-transition)') &&
+  document.documentElement.matches(':active-view-transition');
+
 const FadeIn: React.FC<FadeInProps> = ({
   children,
   className,
@@ -23,6 +27,19 @@ const FadeIn: React.FC<FadeInProps> = ({
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const hasAnimated = useRef(false);
+
+  // Arriving from another page, the whole page is already fading in. Show whatever is on screen straight
+  // away, so it doesn't fade in as a blank page first. Blocks further down still fade in on scroll.
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element || !pageIsChanging()) return;
+    const { top, bottom } = element.getBoundingClientRect();
+    if (bottom < 0 || top > window.innerHeight) return;
+    hasAnimated.current = true;
+    element.style.transition = 'none';
+    element.style.opacity = '1';
+    element.style.transform = 'none';
+  }, []);
 
   useEffect(() => {
     const element = ref.current;

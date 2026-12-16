@@ -12,6 +12,7 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
     <footer className={cn("py-10 md:py-12 bg-background border-t border-border", className)}>
       <div className="container mx-auto px-5 sm:px-8 md:px-16 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6 text-center">
         <Link
+          viewTransition
           to="/"
           className="text-sm uppercase tracking-[0.3em] text-foreground/40 font-light hover:text-foreground transition-colors"
         >

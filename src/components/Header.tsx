@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { bandConfig } from "@/config/bandConfig";
 
@@ -11,6 +12,8 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
   const [isHidden, setIsHidden] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const lastScrollY = React.useRef(0);
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,18 +42,21 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
   const scrollToSection = (href: string) => {
     const id = href.replace("#", "");
     if (!id) {
+      if (pathname !== "/") return navigate("/", { viewTransition: true });
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     // scroll-padding-top in index.css keeps the section clear of the header
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const section = document.getElementById(id);
+    if (section) section.scrollIntoView({ behavior: "smooth" });
+    else navigate(`/#${id}`, { viewTransition: true }); // on another page: go to the home page's section
   };
 
   return (
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+          "[view-transition-name:site-header] fixed top-0 left-0 right-0 z-50 transition-all duration-500",
           isHidden && !isMobileMenuOpen ? "-translate-y-full" : "translate-y-0",
           isScrolled
             ? "py-2 md:py-3 bg-background/95 backdrop-blur-md border-b border-border/20"
