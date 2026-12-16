@@ -13,6 +13,8 @@ This is the list of things we need from you to get your site live. Most of it is
 
 ## 2. Set up your shows calendar
 
+**Already list your shows on Bandsintown?** Tell us and send your Bandsintown page link. You may be able to skip this step.
+
 Your "Shows" section updates itself from a calendar you already know how to use. Add a gig to the calendar and it appears on the site within a few minutes. Past gigs disappear on their own.
 
 ### Google Calendar (recommended)

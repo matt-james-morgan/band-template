@@ -13,6 +13,19 @@ The Shows section reads from one of two sources, set in [`src/config/bandConfig.
 
 If both are set, the calendar is used. Both are normalised to one `Show` shape in [`src/hooks/useShows.ts`](src/hooks/useShows.ts).
 
+### Planned: Bandsintown
+
+Many bands already keep their shows in Bandsintown, so ask that first. It isn't built into this template yet. Two ways to add it:
+
+- **Embed their widget:** paste the band's `bit-widget-initializer` code and load `https://widgetv3.bandsintown.com/main.min.js`. No API key needed, but it keeps Bandsintown's layout, with only colours, fonts and labels to adjust.
+- **Use our own design:** add it as a third source in `useShows.ts`, loading `https://rest.bandsintown.com/artists/id_<artist id>/events?app_id=<key>&date=upcoming`. The band gets the key in Bandsintown for Artists under **Settings → General → Get API Key**. It isn't a secret.
+
+For our own design:
+- `datetime` is the venue's local time. Read the date from the text so it doesn't shift with the visitor's timezone.
+- `venue.location` is "City, Region", `offers[0].url` is the ticket link, `free` marks free shows, and `url` is the event page with RSVP.
+- Keep a saved copy of the shows to fall back on when Bandsintown can't be reached.
+- Follow button: `https://www.bandsintown.com/artist-subscribe/<artist id>`. Add `?play-my-city=true` for "Play my city".
+
 ## Develop
 
 ```sh
